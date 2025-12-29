@@ -1,98 +1,110 @@
-const tituloInput = document.getElementById("titulo");
-const autorInput = document.getElementById("autor");
-const anoInput = document.getElementById("ano");
-const statusInput = document.getElementById("status");
-const listaLivros = document.getElementById("listaLivros");
-const msgErro = document.getElementById("msgErro");
-const filtroStatus = document.getElementById("filtroStatus");
 
-let livros = JSON.parse(localStorage.getItem("livros")) || [];
+const nomeInput = document.getElementById("nome");
+const telefoneInput = document.getElementById("telefone");
+const emailInput = document.getElementById("email");
+const listaContatos = document.getElementById("listaContatos");
+const filtroNome = document.getElementById("filtroNome");
 
-document
-  .getElementById("btnCadastrar")
-  .addEventListener("click", cadastrarLivro);
-filtroStatus.addEventListener("change", filtrarPorStatus);
+let contatos = JSON.parse(localStorage.getItem("contatos")) || [];
 
-function cadastrarLivro() {
-  const titulo = tituloInput.value.trim();
-  const autor = autorInput.value.trim();
-  const ano = parseInt(anoInput.value.trim());
-  const status = statusInput.value;
+document.getElementById("btnCadastrar").addEventListener("click", cadastrarContato);
+document.getElementById("btnExportar").addEventListener("click", exportarJSON);
+filtroNome.addEventListener("input", filtrarContatos);
 
-  msgErro.textContent = "";
+// Função para cadastrar contato
+function cadastrarContato() {
+  const nome = nomeInput.value.trim();
+  const telefone = telefoneInput.value.trim();
+  const email = emailInput.value.trim();
 
   // Validações
-  if (!titulo || !autor || isNaN(ano) || !status) {
-    msgErro.textContent = "Preencha todos os campos corretamente.";
+  if (!nome || nome.length < 3) {
+    alert("Nome inválido: mínimo 3 caracteres.");
+    return;
+  }
+  if (!/^\(?\d{2}\)?\s?\d{4,5}-?\d{4}$/.test(telefone)) {
+    alert("Telefone inválido. Exemplo: (99) 99999-9999");
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    alert("E-mail inválido.");
     return;
   }
 
-  // Bloquear títulos duplicados
-  if (livros.some((l) => l.titulo.toLowerCase() === titulo.toLowerCase())) {
-    msgErro.textContent = "Este título já existe na biblioteca.";
-    return;
-  }
-
-  livros.push({ titulo, autor, ano, status });
+  contatos.push({ nome, telefone, email });
   salvarLocalStorage();
   limparFormulario();
   atualizarTabela();
 }
 
+// Limpa os campos do formulário
 function limparFormulario() {
-  tituloInput.value = "";
-  autorInput.value = "";
-  anoInput.value = "";
-  statusInput.value = "";
+  nomeInput.value = "";
+  telefoneInput.value = "";
+  emailInput.value = "";
 }
 
+// Salva no localStorage
 function salvarLocalStorage() {
-  localStorage.setItem("livros", JSON.stringify(livros));
+  localStorage.setItem("contatos", JSON.stringify(contatos));
 }
 
-function atualizarTabela(lista = livros) {
-  listaLivros.innerHTML = "";
-  lista.forEach((l, index) => {
-    listaLivros.innerHTML += `
+// Atualiza a tabela
+function atualizarTabela(lista = contatos) {
+  listaContatos.innerHTML = "";
+  // Ordena alfabeticamente
+  lista.sort((a, b) => a.nome.localeCompare(b.nome));
+  lista.forEach((c, index) => {
+    listaContatos.innerHTML += `
       <tr>
-        <td>${l.titulo}</td>
-        <td>${l.autor}</td>
-        <td>${l.ano}</td>
-        <td>${l.status}</td>
+        <td>${c.nome}</td>
+        <td>${c.telefone}</td>
+        <td>${c.email}</td>
         <td>
-          <button onclick="editarLivro(${index})">Editar</button>
-          <button onclick="excluirLivro(${index})">Excluir</button>
+          <button onclick="editarContato(${index})">Editar</button>
+          <button onclick="excluirContato(${index})">Excluir</button>
         </td>
       </tr>
     `;
   });
 }
 
-function excluirLivro(index) {
-  if (confirm(`Remover o livro "${livros[index].titulo}"?`)) {
-    livros.splice(index, 1);
+// Excluir contato
+function excluirContato(index) {
+  if (confirm(`Remover o contato "${contatos[index].nome}"?`)) {
+    contatos.splice(index, 1);
     salvarLocalStorage();
     atualizarTabela();
   }
 }
 
-function editarLivro(index) {
-  const livro = livros[index];
-  tituloInput.value = livro.titulo;
-  autorInput.value = livro.autor;
-  anoInput.value = livro.ano;
-  statusInput.value = livro.status;
-  livros.splice(index, 1);
+// Editar contato
+function editarContato(index) {
+  const contato = contatos[index];
+  nomeInput.value = contato.nome;
+  telefoneInput.value = contato.telefone;
+  emailInput.value = contato.email;
+  contatos.splice(index, 1);
   salvarLocalStorage();
   atualizarTabela();
 }
 
-function filtrarPorStatus() {
-  const filtro = filtroStatus.value;
-  const listaFiltrada = filtro
-    ? livros.filter((l) => l.status === filtro)
-    : livros;
+// Filtrar contatos por nome
+function filtrarContatos() {
+  const filtro = filtroNome.value.toLowerCase();
+  const listaFiltrada = contatos.filter(c => c.nome.toLowerCase().includes(filtro));
   atualizarTabela(listaFiltrada);
+}
+
+// Exportar lista para JSON
+function exportarJSON() {
+  const dados = JSON.stringify(contatos, null, 2);
+  const blob = new Blob([dados], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "contatos.json";
+  a.click();
 }
 
 // Inicializa tabela

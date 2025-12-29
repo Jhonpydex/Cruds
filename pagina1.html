@@ -1,51 +1,23 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta />
+    <title>Document</title>
     <link rel="stylesheet" href="css/style.css" />
-    <title>Cadastro de Usuários</title>
   </head>
   <body>
-    <h1>Cadastro de Usuários</h1>
+    <h1>Filmes</h1>
 
-    <!-- Formulário de Cadastro -->
-    <form id="formCadastro">
-      <input type="text" id="nome" placeholder="Nome" />
-      <input type="email" id="email" placeholder="Email" />
-      <input type="number" id="idade" placeholder="Idade" />
-      <button type="button" id="btnCadastrar">Cadastrar</button>
-    </form>
-
-    <!-- Mensagem de erro -->
-    <p id="msgErro"></p>
-
-    <!-- Tabela com filtros -->
-    <table>
-      <thead>
-        <tr>
-          <th>
-            Nome <br />
-            <input type="text" id="filtroNome" />
-          </th>
-          <th>
-            Email <br />
-            <input type="text" id="filtroEmail" />
-          </th>
-          <th>
-            Idade <br />
-            <input type="text" id="filtroIdade" />
-          </th>
-          <th>Ações</th>
-        </tr>
-      </thead>
-      <tbody id="listaUsuarios"></tbody>
-    </table>
-    <div>
-      <a href="menu.html"><button>Voltar Menu</button></a>
+    <div class="Lista de tarefas.">
+      <input type="text" id="tarefa" placeholder="o que é?" />
+      <button onclick="adicionar()">➕ Adicionar</button>
     </div>
 
+    <ul id="lista"></ul>
+
+    <div>
+      <a href="index.html"><button>Voltar Menu</button></a>
+    </div>
     <script src="js/pagina1.js"></script>
   </body>
 </html>

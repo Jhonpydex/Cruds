@@ -1,83 +1,84 @@
-const nomeInput = document.getElementById("nome");
-const emailInput = document.getElementById("email");
-const idadeInput = document.getElementById("idade");
-const listaUsuarios = document.getElementById("listaUsuarios");
-const msgErro = document.createElement("p"); // Elemento para mensagens
-msgErro.style.color = "red";
-document.body.insertBefore(msgErro, document.querySelector("table"));
+let lista = JSON.parse(localStorage.getItem("tarefas")) || [];
 
-let usuarios = [];
-
-document
-  .getElementById("btnCadastrar")
-  .addEventListener("click", cadastrarUsuario);
-
-function cadastrarUsuario() {
-  const nome = nomeInput.value.trim();
-  const email = emailInput.value.trim();
-  const idade = parseInt(idadeInput.value.trim());
-
-  // Limpa mensagem anterior
-  msgErro.textContent = "";
-
-  // Validações
-
-  if (!/^[A-Za-zÀ-ÿ\s'-]{3,}$/.test(nome)) {
-    msgErro.textContent = "Nome inválido: mínimo 3 letras, sem números.";
+function adicionar() {
+  const tarefa = document.getElementById("tarefa").value.trim();
+  if (!tarefa) {
+    alert("Informe uma tarefa");
     return;
   }
-
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    msgErro.textContent = "Email inválido: deve conter @ e um domínio válido.";
-    return;
-  }
-
-  if (isNaN(idade) || idade < 18) {
-    msgErro.textContent =
-      "Idade inválida: deve ser um número e no mínimo 18 anos.";
-    return;
-  }
-
-  // Se passou nas validações, cadastra
-  usuarios.push({ nome, email, idade });
-  limparFormulario();
-  atualizarTabela();
+  const agora = new Date();
+  const data = agora.toLocaleDateString();
+  const hora = agora.toLocaleTimeString();
+  lista.push({ tarefa, data, hora, concluida: false });
+  salvar();
+  listar();
+  limparCampos();
 }
 
-function limparFormulario() {
-  nomeInput.value = "";
-  emailInput.value = "";
-  idadeInput.value = "";
-}
-
-function atualizarTabela() {
-  listaUsuarios.innerHTML = "";
-  usuarios.forEach((u, index) => {
-    listaUsuarios.innerHTML += `
+function listar() {
+  let tabela = `
+    <table>
       <tr>
-        <td>${u.nome}</td>
-        <td>${u.email}</td>
-        <td>${u.idade}</td>
+        <th>#</th>
+        <th>Tarefa</th>
+        <th>Data</th>
+        <th>Hora</th>
+        <th>Ações</th>
+      </tr>
+  `;
+  lista.forEach((item, i) => {
+    tabela += `
+      <tr>
+        <td>${i + 1}</td>
+        <td style="text-decoration:${
+          item.concluida ? "line-through" : "none"
+        }">${item.tarefa}</td>
+        <td>${item.data}</td>
+        <td>${item.hora}</td>
         <td>
-          <button onclick="editarUsuario(${index})">Editar</button>
-          <button onclick="excluirUsuario(${index})">Excluir</button>
+          <button onclick="editar(${i})">✏</button>
+          <button onclick="excluir(${i})">🗑</button>
+          <button onclick="concluir(${i})">${
+      item.concluida ? "↩" : "✅"
+    }</button>
         </td>
       </tr>
     `;
   });
+  tabela += "</table>";
+  document.getElementById("lista").innerHTML = tabela;
 }
 
-function excluirUsuario(index) {
-  if (confirm(`Remover o usuário "${usuarios[index].nome}"?`)) {
-    usuarios.splice(index, 1);
-    atualizarTabela();
+function editar(i) {
+  const novaTarefa = prompt("Alterar tarefa:", lista[i].tarefa);
+  if (novaTarefa) {
+    lista[i].tarefa = novaTarefa;
+    salvar();
+    listar();
   }
 }
 
-function editarUsuario(index) {
-  const usuario = usuarios[index];
-  nomeInput.value = usuario.nome;
-  emailInput.value = usuario.email;
-  idadeInput.value = usuario.idade;
-  usuarios.splice(index, 1);
+function excluir(i) {
+  if (confirm(`Remover a tarefa "${lista[i].tarefa}"?`)) {
+    lista.splice(i, 1);
+    salvar();
+    listar();
+  }
 }
+
+function concluir(i) {
+  lista[i].concluida = !lista[i].concluida;
+  salvar();
+  listar();
+}
+
+function limparCampos() {
+  document.getElementById("tarefa").value = "";
+}
+
+function salvar() {
+  localStorage.setItem("tarefas", JSON.stringify(lista));
+}
+
+// Inicializa
+listar();

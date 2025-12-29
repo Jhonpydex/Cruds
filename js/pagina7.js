@@ -1,90 +1,80 @@
+const nomeInput = document.getElementById("nome");
+const ingredientesInput = document.getElementById("ingredientes");
+const modoPreparoInput = document.getElementById("modoPreparo");
+const listaReceitas = document.getElementById("listaReceitas");
+const filtroIngrediente = document.getElementById("filtroIngrediente");
 
-const alunoInput = document.getElementById("aluno");
-const disciplinaInput = document.getElementById("disciplina");
-const notaInput = document.getElementById("nota");
-const listaNotas = document.getElementById("listaNotas");
-const filtroAluno = document.getElementById("filtroAluno");
-const mediaSpan = document.getElementById("mediaNotas");
+let receitas = JSON.parse(localStorage.getItem("receitas")) || [];
 
-let notas = JSON.parse(localStorage.getItem("notas")) || [];
+document
+  .getElementById("btnCadastrar")
+  .addEventListener("click", cadastrarReceita);
+filtroIngrediente.addEventListener("input", filtrarPorIngrediente);
 
-document.getElementById("btnCadastrar").addEventListener("click", cadastrarNota);
-filtroAluno.addEventListener("input", filtrarPorAluno);
+function cadastrarReceita() {
+  const nome = nomeInput.value.trim();
+  const ingredientes = ingredientesInput.value.split(",").map((i) => i.trim());
+  const modoPreparo = modoPreparoInput.value.trim();
 
-function cadastrarNota() {
-  const aluno = alunoInput.value.trim();
-  const disciplina = disciplinaInput.value.trim();
-  const nota = parseFloat(notaInput.value);
-
-  if (!aluno || !disciplina || isNaN(nota)) {
+  if (!nome || ingredientes.length === 0 || !modoPreparo) {
     alert("Preencha todos os campos corretamente!");
     return;
   }
 
-  notas.push({ aluno, disciplina, nota });
+  receitas.push({ nome, ingredientes, modoPreparo });
   salvarLocalStorage();
   limparFormulario();
   atualizarCards();
 }
 
 function limparFormulario() {
-  alunoInput.value = "";
-  disciplinaInput.value = "";
-  notaInput.value = "";
+  nomeInput.value = "";
+  ingredientesInput.value = "";
+  modoPreparoInput.value = "";
 }
 
 function salvarLocalStorage() {
-  localStorage.setItem("notas", JSON.stringify(notas));
+  localStorage.setItem("receitas", JSON.stringify(receitas));
 }
 
-function atualizarCards(lista = notas) {
-  listaNotas.innerHTML = "";
-  lista.forEach((n, index) => {
-    const corClasse = n.nota < 6 ? "background:#ffcccc; color:#b30000;" : "background:#ccffcc; color:#006600;";
-    listaNotas.innerHTML += `
+function atualizarCards(lista = receitas) {
+  listaReceitas.innerHTML = "";
+  lista.forEach((r, index) => {
+    listaReceitas.innerHTML += `
       <div style="border:1px solid #ccc; padding:10px; border-radius:8px; background:#fff;">
-        <h3>${n.aluno}</h3>
-        <p><strong>Disciplina:</strong> ${n.disciplina}</p>
-        <p style="${corClasse} padding:5px; border-radius:4px;"><strong>Nota:</strong> ${n.nota.toFixed(1)}</p>
-        <button onclick="editarNota(${index})">Editar</button>
-        <button onclick="excluirNota(${index})">Excluir</button>
+        <h3>${r.nome}</h3>
+        <p><strong>Ingredientes:</strong> ${r.ingredientes.join(", ")}</p>
+        <p><strong>Modo de Preparo:</strong> ${r.modoPreparo}</p>
+        <button onclick="editarReceita(${index})">Editar</button>
+        <button onclick="excluirReceita(${index})">Excluir</button>
       </div>
     `;
   });
-  calcularMedia();
 }
 
-function calcularMedia() {
-  if (notas.length === 0) {
-    mediaSpan.textContent = "0";
-    return;
-  }
-  const soma = notas.reduce((acc, n) => acc + n.nota, 0);
-  const media = soma / notas.length;
-  mediaSpan.textContent = media.toFixed(2);
-}
-
-function excluirNota(index) {
-  if (confirm(`Remover a nota de "${notas[index].aluno}"?`)) {
-    notas.splice(index, 1);
+function excluirReceita(index) {
+  if (confirm(`Remover a receita "${receitas[index].nome}"?`)) {
+    receitas.splice(index, 1);
     salvarLocalStorage();
     atualizarCards();
   }
 }
 
-function editarNota(index) {
-  const notaObj = notas[index];
-  alunoInput.value = notaObj.aluno;
-  disciplinaInput.value = notaObj.disciplina;
-  notaInput.value = notaObj.nota;
-  notas.splice(index, 1);
+function editarReceita(index) {
+  const receita = receitas[index];
+  nomeInput.value = receita.nome;
+  ingredientesInput.value = receita.ingredientes.join(", ");
+  modoPreparoInput.value = receita.modoPreparo;
+  receitas.splice(index, 1);
   salvarLocalStorage();
   atualizarCards();
 }
 
-function filtrarPorAluno() {
-  const filtro = filtroAluno.value.toLowerCase();
-  const listaFiltrada = notas.filter((n) => n.aluno.toLowerCase().includes(filtro));
+function filtrarPorIngrediente() {
+  const filtro = filtroIngrediente.value.toLowerCase();
+  const listaFiltrada = receitas.filter((r) =>
+    r.ingredientes.some((i) => i.toLowerCase().includes(filtro))
+  );
   atualizarCards(listaFiltrada);
 }
 

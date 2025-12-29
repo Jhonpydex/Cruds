@@ -4,29 +4,32 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="css/style.css" />
-    <title>Controle de Notas</title>
+    <title>Receitas Favoritas</title>
   </head>
   <body>
-    <h1>🧮 Controle de Notas</h1>
+    <h1>Receitas Favoritas</h1>
 
     <!-- Formulário -->
-    <form id="formNota">
-      <input type="text" id="aluno" placeholder="Nome do Aluno" />
-      <input type="text" id="disciplina" placeholder="Disciplina" />
-      <input
-        type="number"
-        id="nota"
-        placeholder="Nota"
-        min="0"
-        max="10"
-        step="0.1"
-      />
+    <form id="formReceita">
+      <input type="text" id="nome" placeholder="Nome da Receita" />
+      <textarea
+        id="ingredientes"
+        placeholder="Ingredientes (separados por vírgula)"
+      ></textarea>
+      <textarea id="modoPreparo" placeholder="Modo de Preparo"></textarea>
       <button type="button" id="btnCadastrar">Cadastrar</button>
     </form>
 
-    <!-- Busca por aluno -->
+    <!-- Busca por ingrediente -->
+    <input
+      type="text"
+      id="filtroIngrediente"
+      placeholder="Buscar por ingrediente"
+    />
+
+    <!-- Área de cards -->
     <div
-      id="listaNotas"
+      id="listaReceitas"
       style="
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -35,13 +38,8 @@
       "
     ></div>
 
-    <!-- Média -->
-    <p style="margin-top: 15px; font-weight: bold">
-      Média das notas: <span id="mediaNotas">0</span>
-    </p>
-
     <div>
-      <a href="menu.html"><button>Voltar Menu</button></a>
+      <a href="index.html"><button>Voltar Menu</button></a>
     </div>
     <script src="js/pagina7.js"></script>
   </body>

@@ -1,111 +1,81 @@
+const tituloInput = document.getElementById("titulo");
+const generoInput = document.getElementById("genero");
+const anoInput = document.getElementById("ano");
+const sinopseInput = document.getElementById("sinopse");
+const imagemInput = document.getElementById("imagem");
+const catalogo = document.getElementById("catalogo");
 
-const nomeInput = document.getElementById("nome");
-const telefoneInput = document.getElementById("telefone");
-const emailInput = document.getElementById("email");
-const listaContatos = document.getElementById("listaContatos");
-const filtroNome = document.getElementById("filtroNome");
+let filmes = JSON.parse(localStorage.getItem("filmes")) || [];
 
-let contatos = JSON.parse(localStorage.getItem("contatos")) || [];
+document
+  .getElementById("btnCadastrar")
+  .addEventListener("click", cadastrarFilme);
 
-document.getElementById("btnCadastrar").addEventListener("click", cadastrarContato);
-document.getElementById("btnExportar").addEventListener("click", exportarJSON);
-filtroNome.addEventListener("input", filtrarContatos);
+function cadastrarFilme() {
+  const titulo = tituloInput.value.trim();
+  const genero = generoInput.value.trim();
+  const ano = parseInt(anoInput.value.trim());
+  const sinopse = sinopseInput.value.trim();
+  const imagem = imagemInput.value.trim();
 
-// Função para cadastrar contato
-function cadastrarContato() {
-  const nome = nomeInput.value.trim();
-  const telefone = telefoneInput.value.trim();
-  const email = emailInput.value.trim();
-
-  // Validações
-  if (!nome || nome.length < 3) {
-    alert("Nome inválido: mínimo 3 caracteres.");
-    return;
-  }
-  if (!/^\(?\d{2}\)?\s?\d{4,5}-?\d{4}$/.test(telefone)) {
-    alert("Telefone inválido. Exemplo: (99) 99999-9999");
-    return;
-  }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    alert("E-mail inválido.");
+  if (!titulo || !genero || isNaN(ano) || !sinopse || !imagem) {
+    alert("Preencha todos os campos corretamente!");
     return;
   }
 
-  contatos.push({ nome, telefone, email });
+  filmes.push({ titulo, genero, ano, sinopse, imagem });
   salvarLocalStorage();
   limparFormulario();
-  atualizarTabela();
+  atualizarCatalogo();
 }
 
-// Limpa os campos do formulário
 function limparFormulario() {
-  nomeInput.value = "";
-  telefoneInput.value = "";
-  emailInput.value = "";
+  tituloInput.value = "";
+  generoInput.value = "";
+  anoInput.value = "";
+  sinopseInput.value = "";
+  imagemInput.value = "";
 }
 
-// Salva no localStorage
 function salvarLocalStorage() {
-  localStorage.setItem("contatos", JSON.stringify(contatos));
+  localStorage.setItem("filmes", JSON.stringify(filmes));
 }
 
-// Atualiza a tabela
-function atualizarTabela(lista = contatos) {
-  listaContatos.innerHTML = "";
-  // Ordena alfabeticamente
-  lista.sort((a, b) => a.nome.localeCompare(b.nome));
-  lista.forEach((c, index) => {
-    listaContatos.innerHTML += `
-      <tr>
-        <td>${c.nome}</td>
-        <td>${c.telefone}</td>
-        <td>${c.email}</td>
-        <td>
-          <button onclick="editarContato(${index})">Editar</button>
-          <button onclick="excluirContato(${index})">Excluir</button>
-        </td>
-      </tr>
+function atualizarCatalogo() {
+  catalogo.innerHTML = "";
+  filmes.forEach((f, index) => {
+    catalogo.innerHTML += `
+      <div style="border:1px solid #ccc; padding:10px; border-radius:8px; background:#fff;">
+        ${f.imagem}
+        <h3>${f.titulo} (${f.ano})</h3>
+        <p><strong>Gênero:</strong> ${f.genero}</p>
+        <p><strong>Sinopse:</strong>${f.sinopse}</p>
+        <button onclick="editarFilme(${index})">Editar</button>
+        <button onclick="excluirFilme(${index})">Excluir</button>
+      </div>
     `;
   });
 }
 
-// Excluir contato
-function excluirContato(index) {
-  if (confirm(`Remover o contato "${contatos[index].nome}"?`)) {
-    contatos.splice(index, 1);
+function excluirFilme(index) {
+  if (confirm(`Remover o filme "${filmes[index].titulo}"?`)) {
+    filmes.splice(index, 1);
     salvarLocalStorage();
-    atualizarTabela();
+    atualizarCatalogo();
   }
 }
 
-// Editar contato
-function editarContato(index) {
-  const contato = contatos[index];
-  nomeInput.value = contato.nome;
-  telefoneInput.value = contato.telefone;
-  emailInput.value = contato.email;
-  contatos.splice(index, 1);
+function editarFilme(index) {
+  const filme = filmes[index];
+  tituloInput.value = filme.titulo;
+  generoInput.value = filme.genero;
+  anoInput.value = filme.ano;
+  sinopseInput.value = filme.sinopse;
+  imagemInput.value = filme.imagem;
+  filmes.splice(index, 1);
   salvarLocalStorage();
-  atualizarTabela();
+  atualizarCatalogo();
 }
 
-// Filtrar contatos por nome
-function filtrarContatos() {
-  const filtro = filtroNome.value.toLowerCase();
-  const listaFiltrada = contatos.filter(c => c.nome.toLowerCase().includes(filtro));
-  atualizarTabela(listaFiltrada);
-}
-
-// Exportar lista para JSON
-function exportarJSON() {
-  const dados = JSON.stringify(contatos, null, 2);
-  const blob = new Blob([dados], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "contatos.json";
-  a.click();
-}
-
-// Inicializa tabela
-atualizarTabela();
+// Inicializa catálogo
+atualizarCatalogo();

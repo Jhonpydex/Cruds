@@ -3,39 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta />
     <link rel="stylesheet" href="css/style.css" />
-    <title>Gerenciador de Produtos</title>
+    <title>Cadastro de Usuários</title>
   </head>
   <body>
-    <h1>Gerenciador de Produtos</h1>
+    <h1>Cadastro de Usuários</h1>
 
     <!-- Formulário de Cadastro -->
     <form id="formCadastro">
-      <input type="text" id="nomeProduto" placeholder="Nome do Produto" />
-      <input
-        type="number"
-        id="precoProduto"
-        placeholder="Preço do Produto"
-        step="0.01"
-      />
-      <select id="categoriaProduto">
-        <option value="">Selecione a Categoria</option>
-        <option value="Eletrodomésticos">Eletrodomésticos</option>
-        <option value="Roupas">Roupas</option>
-        <option value="Alimentos">Alimentos</option>
-        <option value="Materiais">Materiais</option>
-      </select>
+      <input type="text" id="nome" placeholder="Nome" />
+      <input type="email" id="email" placeholder="Email" />
+      <input type="number" id="idade" placeholder="Idade" />
       <button type="button" id="btnCadastrar">Cadastrar</button>
     </form>
 
     <!-- Mensagem de erro -->
     <p id="msgErro"></p>
-
-    <!-- Área para Totais -->
-    <div>
-      <p>Total: <span id="totalPreco">R$ 0,00</span></p>
-      <p>Média: <span id="mediaPreco">R$ 0,00</span></p>
-    </div>
 
     <!-- Tabela com filtros -->
     <table>
@@ -46,21 +30,22 @@
             <input type="text" id="filtroNome" />
           </th>
           <th>
-            Preço <br />
-            <input type="text" id="filtroPreco" />
+            Email <br />
+            <input type="text" id="filtroEmail" />
           </th>
           <th>
-            Categoria <br />
-            <input type="text" id="filtroCategoria" />
+            Idade <br />
+            <input type="text" id="filtroIdade" />
           </th>
           <th>Ações</th>
         </tr>
       </thead>
-      <tbody id="listaProdutos"></tbody>
+      <tbody id="listaUsuarios"></tbody>
     </table>
     <div>
-      <a href="menu.html"><button>Voltar Menu</button></a>
+      <a href="index.html"><button>Voltar Menu</button></a>
     </div>
+
     <script src="js/pagina2.js"></script>
   </body>
 </html>

@@ -1,97 +1,94 @@
-const nomeInput = document.getElementById("nome");
-const generoInput = document.getElementById("genero");
-const plataformaInput = document.getElementById("plataforma");
+
+const marcaInput = document.getElementById("marca");
+const modeloInput = document.getElementById("modelo");
 const anoInput = document.getElementById("ano");
-const listaGames = document.getElementById("listaGames");
-const filtroNome = document.getElementById("filtroNome");
-const contador = document.getElementById("contador");
+const corInput = document.getElementById("cor");
+const listaVeiculos = document.getElementById("listaVeiculos");
+const filtroMarca = document.getElementById("filtroMarca");
 
-let games = JSON.parse(localStorage.getItem("games")) || [];
+let veiculos = JSON.parse(localStorage.getItem("veiculos")) || [];
 
-document
-  .getElementById("btnCadastrar")
-  .addEventListener("click", cadastrarGame);
-filtroNome.addEventListener("input", filtrarPorNome);
+document.getElementById("btnCadastrar").addEventListener("click", cadastrarVeiculo);
+document.getElementById("btnOrdenar").addEventListener("click", ordenarPorAno);
+filtroMarca.addEventListener("input", filtrarPorMarca);
 
-function cadastrarGame() {
-  const nome = nomeInput.value.trim();
-  const genero = generoInput.value.trim();
-  const plataforma = plataformaInput.value.trim();
+function cadastrarVeiculo() {
+  const marca = marcaInput.value.trim();
+  const modelo = modeloInput.value.trim();
   const ano = parseInt(anoInput.value);
+  const cor = corInput.value.trim();
 
-  if (!nome || !genero || !plataforma || isNaN(ano)) {
+  if (!marca || !modelo || !cor || isNaN(ano)) {
     alert("Preencha todos os campos corretamente!");
     return;
   }
 
-  if (ano < 1980 || ano > 2099) {
-    alert("Ano inválido! Deve estar entre 1980 e 2099.");
+  if (ano < 1900 || ano > 2099) {
+    alert("Ano inválido! Deve estar entre 1900 e 2099.");
     return;
   }
 
-  games.push({ nome, genero, plataforma, ano });
+  veiculos.push({ marca, modelo, ano, cor });
   salvarLocalStorage();
   limparFormulario();
   atualizarCards();
 }
 
 function limparFormulario() {
-  nomeInput.value = "";
-  generoInput.value = "";
-  plataformaInput.value = "";
+  marcaInput.value = "";
+  modeloInput.value = "";
   anoInput.value = "";
+  corInput.value = "";
 }
 
 function salvarLocalStorage() {
-  localStorage.setItem("games", JSON.stringify(games));
+  localStorage.setItem("veiculos", JSON.stringify(veiculos));
 }
 
-function atualizarCards(lista = games) {
-  listaGames.innerHTML = "";
-  lista.forEach((g, index) => {
-    listaGames.innerHTML += `
-      <div style="border:1px solid #ccc; padding:10px; border-radius:8px; background:#f9f9f9;">
-        <h3>${g.nome}</h3>
-        <p><strong>Gênero:</strong> ${g.genero}</p>
-        <p><strong>Plataforma:</strong> ${g.plataforma}</p>
-        <p><strong>Ano:</strong> ${g.ano}</p>
-        <button onclick="editarGame(${index})">Editar</button>
-        <button onclick="excluirGame(${index})">Excluir</button>
+function atualizarCards(lista = veiculos) {
+  listaVeiculos.innerHTML = "";
+  lista.forEach((v, index) => {
+    listaVeiculos.innerHTML += `
+      <div style="border:1px solid #ccc; padding:10px; border-radius:8px; background:#fff;">
+        <h3>${v.marca} - ${v.modelo}</h3>
+        <p><strong>Ano:</strong> ${v.ano}</p>
+        <p><strong>Cor:</strong> ${v.cor}</p>
+        <button onclick="editarVeiculo(${index})">Editar</button>
+        <button onclick="excluirVeiculo(${index})">Excluir</button>
       </div>
     `;
   });
-  atualizarContador(lista.length);
 }
 
-function atualizarContador(total) {
-  contador.textContent = `Total de registros: ${total}`;
-}
-
-function excluirGame(index) {
-  if (confirm(`Remover o game "${games[index].nome}"?`)) {
-    games.splice(index, 1);
+function excluirVeiculo(index) {
+  if (confirm(`Remover o veículo "${veiculos[index].marca} ${veiculos[index].modelo}"?`)) {
+    veiculos.splice(index, 1);
     salvarLocalStorage();
     atualizarCards();
   }
 }
 
-function editarGame(index) {
-  const game = games[index];
-  nomeInput.value = game.nome;
-  generoInput.value = game.genero;
-  plataformaInput.value = game.plataforma;
-  anoInput.value = game.ano;
-  games.splice(index, 1);
+function editarVeiculo(index) {
+  const veiculo = veiculos[index];
+  marcaInput.value = veiculo.marca;
+  modeloInput.value = veiculo.modelo;
+  anoInput.value = veiculo.ano;
+  corInput.value = veiculo.cor;
+  veiculos.splice(index, 1);
   salvarLocalStorage();
   atualizarCards();
 }
 
-function filtrarPorNome() {
-  const filtro = filtroNome.value.toLowerCase();
-  const listaFiltrada = games.filter((g) =>
-    g.nome.toLowerCase().includes(filtro)
-  );
+function filtrarPorMarca() {
+  const filtro = filtroMarca.value.toLowerCase();
+  const listaFiltrada = veiculos.filter((v) => v.marca.toLowerCase().includes(filtro));
   atualizarCards(listaFiltrada);
+}
+
+function ordenarPorAno() {
+  veiculos.sort((a, b) => b.ano - a.ano); // ordem decrescente
+  atualizarCards();
+  salvarLocalStorage();
 }
 
 // Inicializa cards

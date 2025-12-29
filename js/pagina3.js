@@ -1,81 +1,118 @@
-const tituloInput = document.getElementById("titulo");
-const generoInput = document.getElementById("genero");
-const anoInput = document.getElementById("ano");
-const sinopseInput = document.getElementById("sinopse");
-const imagemInput = document.getElementById("imagem");
-const catalogo = document.getElementById("catalogo");
 
-let filmes = JSON.parse(localStorage.getItem("filmes")) || [];
+const nomeInput = document.getElementById("nomeProduto");
+const precoInput = document.getElementById("precoProduto");
+const categoriaInput = document.getElementById("categoriaProduto");
+const listaProdutos = document.getElementById("listaProdutos");
+const msgErro = document.getElementById("msgErro");
+const totalPrecoEl = document.getElementById("totalPreco");
+const mediaPrecoEl = document.getElementById("mediaPreco");
 
-document
-  .getElementById("btnCadastrar")
-  .addEventListener("click", cadastrarFilme);
+let produtos = [];
 
-function cadastrarFilme() {
-  const titulo = tituloInput.value.trim();
-  const genero = generoInput.value.trim();
-  const ano = parseInt(anoInput.value.trim());
-  const sinopse = sinopseInput.value.trim();
-  const imagem = imagemInput.value.trim();
+document.getElementById("btnCadastrar").addEventListener("click", cadastrarProduto);
 
-  if (!titulo || !genero || isNaN(ano) || !sinopse || !imagem) {
-    alert("Preencha todos os campos corretamente!");
+// Função para cadastrar produto
+function cadastrarProduto() {
+  const nome = nomeInput.value.trim();
+  const preco = parseFloat(precoInput.value.trim());
+  const categoria = categoriaInput.value;
+
+  msgErro.textContent = "";
+
+  // Validações
+  if (!nome) {
+    msgErro.textContent = "Informe o nome do produto.";
+    return;
+  }
+  if (isNaN(preco) || preco <= 0) {
+    msgErro.textContent = "Preço inválido: deve ser maior que 0.";
+    return;
+  }
+  if (!categoria) {
+    msgErro.textContent = "Selecione uma categoria.";
     return;
   }
 
-  filmes.push({ titulo, genero, ano, sinopse, imagem });
-  salvarLocalStorage();
+  produtos.push({ nome, preco, categoria });
   limparFormulario();
-  atualizarCatalogo();
+  atualizarTabela();
+  calcularTotais();
 }
 
+// Limpa os campos do formulário
 function limparFormulario() {
-  tituloInput.value = "";
-  generoInput.value = "";
-  anoInput.value = "";
-  sinopseInput.value = "";
-  imagemInput.value = "";
+  nomeInput.value = "";
+  precoInput.value = "";
+  categoriaInput.value = "";
 }
 
-function salvarLocalStorage() {
-  localStorage.setItem("filmes", JSON.stringify(filmes));
-}
-
-function atualizarCatalogo() {
-  catalogo.innerHTML = "";
-  filmes.forEach((f, index) => {
-    catalogo.innerHTML += `
-      <div style="border:1px solid #ccc; padding:10px; border-radius:8px; background:#fff;">
-        ${f.imagem}
-        <h3>${f.titulo} (${f.ano})</h3>
-        <p><strong>Gênero:</strong> ${f.genero}</p>
-        <p><strong>Sinopse:</strong>${f.sinopse}</p>
-        <button onclick="editarFilme(${index})">Editar</button>
-        <button onclick="excluirFilme(${index})">Excluir</button>
-      </div>
+// Atualiza a tabela
+function atualizarTabela(lista = produtos) {
+  listaProdutos.innerHTML = "";
+  lista.forEach((p, index) => {
+    listaProdutos.innerHTML += `
+      <tr>
+        <td>${p.nome}</td>
+        <td>R$ ${p.preco.toFixed(2)}</td>
+        <td>${p.categoria}</td>
+        <td>
+          <button onclick="editarProduto(${index})">Editar</button>
+          <button onclick="excluirProduto(${index})">Excluir</button>
+        </td>
+      </tr>
     `;
   });
 }
 
-function excluirFilme(index) {
-  if (confirm(`Remover o filme "${filmes[index].titulo}"?`)) {
-    filmes.splice(index, 1);
-    salvarLocalStorage();
-    atualizarCatalogo();
+// Calcula total e média
+function calcularTotais() {
+  if (produtos.length === 0) {
+    totalPrecoEl.textContent = "R$ 0,00";
+    mediaPrecoEl.textContent = "R$ 0,00";
+    return;
+  }
+  const total = produtos.reduce((acc, p) => acc + p.preco, 0);
+  const media = total / produtos.length;
+  totalPrecoEl.textContent = `R$ ${total.toFixed(2)}`;
+  mediaPrecoEl.textContent = `R$ ${media.toFixed(2)}`;
+}
+
+// Excluir produto
+function excluirProduto(index) {
+  if (confirm(`Remover o produto "${produtos[index].nome}"?`)) {
+    produtos.splice(index, 1);
+    atualizarTabela();
+    calcularTotais();
   }
 }
 
-function editarFilme(index) {
-  const filme = filmes[index];
-  tituloInput.value = filme.titulo;
-  generoInput.value = filme.genero;
-  anoInput.value = filme.ano;
-  sinopseInput.value = filme.sinopse;
-  imagemInput.value = filme.imagem;
-  filmes.splice(index, 1);
-  salvarLocalStorage();
-  atualizarCatalogo();
+// Editar produto
+function editarProduto(index) {
+  const produto = produtos[index];
+  nomeInput.value = produto.nome;
+  precoInput.value = produto.preco;
+  categoriaInput.value = produto.categoria;
+  produtos.splice(index, 1);
+  atualizarTabela();
+  calcularTotais();
 }
 
-// Inicializa catálogo
-atualizarCatalogo();
+// Filtros
+document.getElementById("filtroNome").addEventListener("input", filtrarTabela);
+document.getElementById("filtroPreco").addEventListener("input", filtrarTabela);
+document.getElementById("filtroCategoria").addEventListener("input", filtrarTabela);
+
+function filtrarTabela() {
+  const filtroNome = document.getElementById("filtroNome").value.toLowerCase();
+  const filtroPreco = document.getElementById("filtroPreco").value;
+  const filtroCategoria = document.getElementById("filtroCategoria").value.toLowerCase();
+
+  const listaFiltrada = produtos.filter(p => {
+    const nomeOk = p.nome.toLowerCase().includes(filtroNome);
+    const categoriaOk = p.categoria.toLowerCase().includes(filtroCategoria);
+    const precoOk = filtroPreco ? p.preco >= parseFloat(filtroPreco) : true;
+    return nomeOk && categoriaOk && precoOk;
+  });
+
+  atualizarTabela(listaFiltrada);
+}

@@ -4,29 +4,29 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="css/style.css" />
-    <title>Cadastro de Veículos</title>
+    <title>Controle de Notas</title>
   </head>
   <body>
-    <h1>Cadastro de Veículos</h1>
+    <h1>🧮 Controle de Notas</h1>
 
     <!-- Formulário -->
-    <form id="formVeiculo">
-      <input type="text" id="marca" placeholder="Marca" />
-      <input type="text" id="modelo" placeholder="Modelo" />
-      <input type="number" id="ano" placeholder="Ano" min="1900" max="2099" />
-      <input type="text" id="cor" placeholder="Cor" />
+    <form id="formNota">
+      <input type="text" id="aluno" placeholder="Nome do Aluno" />
+      <input type="text" id="disciplina" placeholder="Disciplina" />
+      <input
+        type="number"
+        id="nota"
+        placeholder="Nota"
+        min="0"
+        max="10"
+        step="0.1"
+      />
       <button type="button" id="btnCadastrar">Cadastrar</button>
     </form>
 
-    <!-- Busca por marca -->
-    <input type="text" id="filtroMarca" placeholder="Buscar por marca" />
-
-    <!-- Botão para ordenar -->
-    <button type="button" id="btnOrdenar">Ordenar por Ano</button>
-
-    <!-- Área de cards -->
+    <!-- Busca por aluno -->
     <div
-      id="listaVeiculos"
+      id="listaNotas"
       style="
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -35,8 +35,13 @@
       "
     ></div>
 
+    <!-- Média -->
+    <p style="margin-top: 15px; font-weight: bold">
+      Média das notas: <span id="mediaNotas">0</span>
+    </p>
+
     <div>
-      <a href="menu.html"><button>Voltar Menu</button></a>
+      <a href="index.html"><button>Voltar Menu</button></a>
     </div>
     <script src="js/pagina8.js"></script>
   </body>

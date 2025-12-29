@@ -1,118 +1,83 @@
+const nomeInput = document.getElementById("nome");
+const emailInput = document.getElementById("email");
+const idadeInput = document.getElementById("idade");
+const listaUsuarios = document.getElementById("listaUsuarios");
+const msgErro = document.createElement("p"); // Elemento para mensagens
+msgErro.style.color = "red";
+document.body.insertBefore(msgErro, document.querySelector("table"));
 
-const nomeInput = document.getElementById("nomeProduto");
-const precoInput = document.getElementById("precoProduto");
-const categoriaInput = document.getElementById("categoriaProduto");
-const listaProdutos = document.getElementById("listaProdutos");
-const msgErro = document.getElementById("msgErro");
-const totalPrecoEl = document.getElementById("totalPreco");
-const mediaPrecoEl = document.getElementById("mediaPreco");
+let usuarios = [];
 
-let produtos = [];
+document
+  .getElementById("btnCadastrar")
+  .addEventListener("click", cadastrarUsuario);
 
-document.getElementById("btnCadastrar").addEventListener("click", cadastrarProduto);
-
-// Função para cadastrar produto
-function cadastrarProduto() {
+function cadastrarUsuario() {
   const nome = nomeInput.value.trim();
-  const preco = parseFloat(precoInput.value.trim());
-  const categoria = categoriaInput.value;
+  const email = emailInput.value.trim();
+  const idade = parseInt(idadeInput.value.trim());
 
+  // Limpa mensagem anterior
   msgErro.textContent = "";
 
   // Validações
-  if (!nome) {
-    msgErro.textContent = "Informe o nome do produto.";
-    return;
-  }
-  if (isNaN(preco) || preco <= 0) {
-    msgErro.textContent = "Preço inválido: deve ser maior que 0.";
-    return;
-  }
-  if (!categoria) {
-    msgErro.textContent = "Selecione uma categoria.";
+
+  if (!/^[A-Za-zÀ-ÿ\s'-]{3,}$/.test(nome)) {
+    msgErro.textContent = "Nome inválido: mínimo 3 letras, sem números.";
     return;
   }
 
-  produtos.push({ nome, preco, categoria });
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    msgErro.textContent = "Email inválido: deve conter @ e um domínio válido.";
+    return;
+  }
+
+  if (isNaN(idade) || idade < 18) {
+    msgErro.textContent =
+      "Idade inválida: deve ser um número e no mínimo 18 anos.";
+    return;
+  }
+
+  // Se passou nas validações, cadastra
+  usuarios.push({ nome, email, idade });
   limparFormulario();
   atualizarTabela();
-  calcularTotais();
 }
 
-// Limpa os campos do formulário
 function limparFormulario() {
   nomeInput.value = "";
-  precoInput.value = "";
-  categoriaInput.value = "";
+  emailInput.value = "";
+  idadeInput.value = "";
 }
 
-// Atualiza a tabela
-function atualizarTabela(lista = produtos) {
-  listaProdutos.innerHTML = "";
-  lista.forEach((p, index) => {
-    listaProdutos.innerHTML += `
+function atualizarTabela() {
+  listaUsuarios.innerHTML = "";
+  usuarios.forEach((u, index) => {
+    listaUsuarios.innerHTML += `
       <tr>
-        <td>${p.nome}</td>
-        <td>R$ ${p.preco.toFixed(2)}</td>
-        <td>${p.categoria}</td>
+        <td>${u.nome}</td>
+        <td>${u.email}</td>
+        <td>${u.idade}</td>
         <td>
-          <button onclick="editarProduto(${index})">Editar</button>
-          <button onclick="excluirProduto(${index})">Excluir</button>
+          <button onclick="editarUsuario(${index})">Editar</button>
+          <button onclick="excluirUsuario(${index})">Excluir</button>
         </td>
       </tr>
     `;
   });
 }
 
-// Calcula total e média
-function calcularTotais() {
-  if (produtos.length === 0) {
-    totalPrecoEl.textContent = "R$ 0,00";
-    mediaPrecoEl.textContent = "R$ 0,00";
-    return;
-  }
-  const total = produtos.reduce((acc, p) => acc + p.preco, 0);
-  const media = total / produtos.length;
-  totalPrecoEl.textContent = `R$ ${total.toFixed(2)}`;
-  mediaPrecoEl.textContent = `R$ ${media.toFixed(2)}`;
-}
-
-// Excluir produto
-function excluirProduto(index) {
-  if (confirm(`Remover o produto "${produtos[index].nome}"?`)) {
-    produtos.splice(index, 1);
+function excluirUsuario(index) {
+  if (confirm(`Remover o usuário "${usuarios[index].nome}"?`)) {
+    usuarios.splice(index, 1);
     atualizarTabela();
-    calcularTotais();
   }
 }
 
-// Editar produto
-function editarProduto(index) {
-  const produto = produtos[index];
-  nomeInput.value = produto.nome;
-  precoInput.value = produto.preco;
-  categoriaInput.value = produto.categoria;
-  produtos.splice(index, 1);
-  atualizarTabela();
-  calcularTotais();
-}
-
-// Filtros
-document.getElementById("filtroNome").addEventListener("input", filtrarTabela);
-document.getElementById("filtroPreco").addEventListener("input", filtrarTabela);
-document.getElementById("filtroCategoria").addEventListener("input", filtrarTabela);
-
-function filtrarTabela() {
-  const filtroNome = document.getElementById("filtroNome").value.toLowerCase();
-  const filtroPreco = document.getElementById("filtroPreco").value;
-  const filtroCategoria = document.getElementById("filtroCategoria").value.toLowerCase();
-
-  const listaFiltrada = produtos.filter(p => {
-    const nomeOk = p.nome.toLowerCase().includes(filtroNome);
-    const categoriaOk = p.categoria.toLowerCase().includes(filtroCategoria);
-    const precoOk = filtroPreco ? p.preco >= parseFloat(filtroPreco) : true;
-    return nomeOk && categoriaOk && precoOk;
-  });
-
-  atualizarTabela(listaFiltrada);
+function editarUsuario(index) {
+  const usuario = usuarios[index];
+  nomeInput.value = usuario.nome;
+  emailInput.value = usuario.email;
+  idadeInput.value = usuario.idade;
+  usuarios.splice(index, 1);
 }

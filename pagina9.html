@@ -4,31 +4,29 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="css/style.css" />
-    <title>🎮 Cadastro de Games</title>
+    <title>Cadastro de Veículos</title>
   </head>
   <body>
-    <h1>🎮 Meus Games Favoritos</h1>
+    <h1>Cadastro de Veículos</h1>
 
     <!-- Formulário -->
-    <form id="formGame">
-      <input type="text" id="nome" placeholder="Nome do Game" />
-      <input type="text" id="genero" placeholder="Gênero" />
-      <input type="text" id="plataforma" placeholder="Plataforma" />
-      <input type="number" id="ano" placeholder="Ano" min="1980" max="2099" />
+    <form id="formVeiculo">
+      <input type="text" id="marca" placeholder="Marca" />
+      <input type="text" id="modelo" placeholder="Modelo" />
+      <input type="number" id="ano" placeholder="Ano" min="1900" max="2099" />
+      <input type="text" id="cor" placeholder="Cor" />
       <button type="button" id="btnCadastrar">Cadastrar</button>
     </form>
 
-    <!-- Busca -->
-    <input type="text" id="filtroNome" placeholder="Buscar por nome" />
+    <!-- Busca por marca -->
+    <input type="text" id="filtroMarca" placeholder="Buscar por marca" />
 
-    <!-- Contador -->
-    <p id="contador" style="font-weight: bold; margin-top: 10px">
-      Total de registros: 0
-    </p>
+    <!-- Botão para ordenar -->
+    <button type="button" id="btnOrdenar">Ordenar por Ano</button>
 
     <!-- Área de cards -->
     <div
-      id="listaGames"
+      id="listaVeiculos"
       style="
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -38,9 +36,8 @@
     ></div>
 
     <div>
-      <a href="menu.html"><button>Voltar Menu</button></a>
+      <a href="index.html"><button>Voltar Menu</button></a>
     </div>
-
     <script src="js/pagina9.js"></script>
   </body>
 </html>
