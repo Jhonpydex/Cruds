@@ -1,0 +1,48 @@
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  padding: 20px;
+}
+
+h1 {
+  margin-bottom: 10px;
+}
+
+p {
+  margin-bottom: 20px;
+  font-size: 18px;
+}
+
+.button-container {
+  display: flex;
+  flex-wrap: wrap; /* Quebra linha se necessário */
+  justify-content: center; /* Centraliza os botões */
+  gap: 15px; /* Espaçamento entre botões */
+}
+
+.menu-btn {
+  background-color: #4CAF50; /* Verde elegante */
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.menu-btn:hover {
+  background-color: #45a049; /* Tom mais escuro no hover */
+  transform: scale(1.05); /* Efeito de zoom */
+}
+
+a {
+  text-decoration: none; /* Remove sublinhado */
+}

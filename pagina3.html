@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/style.css" />
+    <title>Catálogo de Filmes</title>
+  </head>
+  <body>
+    <h1>Catálogo de Filmes</h1>
+
+    <!-- Formulário -->
+    <form id="formFilme">
+      <input type="text" id="titulo" placeholder="Título" />
+      <input type="text" id="genero" placeholder="Gênero" />
+      <input type="number" id="ano" placeholder="Ano" />
+      <input type="text" id="sinopse" placeholder="Sinopse" />
+      <input type="text" id="imagem" placeholder="URL da Imagem" />
+      <button type="button" id="btnCadastrar">Cadastrar</button>
+    </form>
+
+    <!-- Área de cards -->
+    <div
+      id="catalogo"
+      style="
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      "
+    ></div>
+
+    <div>
+      <a href="menu.html"><button>Voltar Menu</button></a>
+    </div>
+    <script src="js/pagina3.js"></script>
+  </body>
+</html>

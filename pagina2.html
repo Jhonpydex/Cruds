@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/style.css" />
+    <title>Gerenciador de Produtos</title>
+  </head>
+  <body>
+    <h1>Gerenciador de Produtos</h1>
+
+    <!-- Formulário de Cadastro -->
+    <form id="formCadastro">
+      <input type="text" id="nomeProduto" placeholder="Nome do Produto" />
+      <input
+        type="number"
+        id="precoProduto"
+        placeholder="Preço do Produto"
+        step="0.01"
+      />
+      <select id="categoriaProduto">
+        <option value="">Selecione a Categoria</option>
+        <option value="Eletrodomésticos">Eletrodomésticos</option>
+        <option value="Roupas">Roupas</option>
+        <option value="Alimentos">Alimentos</option>
+        <option value="Materiais">Materiais</option>
+      </select>
+      <button type="button" id="btnCadastrar">Cadastrar</button>
+    </form>
+
+    <!-- Mensagem de erro -->
+    <p id="msgErro"></p>
+
+    <!-- Área para Totais -->
+    <div>
+      <p>Total: <span id="totalPreco">R$ 0,00</span></p>
+      <p>Média: <span id="mediaPreco">R$ 0,00</span></p>
+    </div>
+
+    <!-- Tabela com filtros -->
+    <table>
+      <thead>
+        <tr>
+          <th>
+            Nome <br />
+            <input type="text" id="filtroNome" />
+          </th>
+          <th>
+            Preço <br />
+            <input type="text" id="filtroPreco" />
+          </th>
+          <th>
+            Categoria <br />
+            <input type="text" id="filtroCategoria" />
+          </th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody id="listaProdutos"></tbody>
+    </table>
+    <div>
+      <a href="menu.html"><button>Voltar Menu</button></a>
+    </div>
+    <script src="js/pagina2.js"></script>
+  </body>
+</html>

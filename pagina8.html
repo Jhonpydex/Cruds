@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/style.css" />
+    <title>Cadastro de Veículos</title>
+  </head>
+  <body>
+    <h1>Cadastro de Veículos</h1>
+
+    <!-- Formulário -->
+    <form id="formVeiculo">
+      <input type="text" id="marca" placeholder="Marca" />
+      <input type="text" id="modelo" placeholder="Modelo" />
+      <input type="number" id="ano" placeholder="Ano" min="1900" max="2099" />
+      <input type="text" id="cor" placeholder="Cor" />
+      <button type="button" id="btnCadastrar">Cadastrar</button>
+    </form>
+
+    <!-- Busca por marca -->
+    <input type="text" id="filtroMarca" placeholder="Buscar por marca" />
+
+    <!-- Botão para ordenar -->
+    <button type="button" id="btnOrdenar">Ordenar por Ano</button>
+
+    <!-- Área de cards -->
+    <div
+      id="listaVeiculos"
+      style="
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      "
+    ></div>
+
+    <div>
+      <a href="menu.html"><button>Voltar Menu</button></a>
+    </div>
+    <script src="js/pagina8.js"></script>
+  </body>
+</html>

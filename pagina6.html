@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/style.css" />
+    <title>Receitas Favoritas</title>
+  </head>
+  <body>
+    <h1>Receitas Favoritas</h1>
+
+    <!-- Formulário -->
+    <form id="formReceita">
+      <input type="text" id="nome" placeholder="Nome da Receita" />
+      <textarea
+        id="ingredientes"
+        placeholder="Ingredientes (separados por vírgula)"
+      ></textarea>
+      <textarea id="modoPreparo" placeholder="Modo de Preparo"></textarea>
+      <button type="button" id="btnCadastrar">Cadastrar</button>
+    </form>
+
+    <!-- Busca por ingrediente -->
+    <input
+      type="text"
+      id="filtroIngrediente"
+      placeholder="Buscar por ingrediente"
+    />
+
+    <!-- Área de cards -->
+    <div
+      id="listaReceitas"
+      style="
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      "
+    ></div>
+
+    <div>
+      <a href="menu.html"><button>Voltar Menu</button></a>
+    </div>
+    <script src="js/pagina6.js"></script>
+  </body>
+</html>

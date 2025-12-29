@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/style.css" />
+    <title>Biblioteca Pessoal</title>
+  </head>
+  <body>
+    <h1>Biblioteca Pessoal</h1>
+
+    <!-- Formulário -->
+    <form id="formLivro">
+      <input type="text" id="titulo" placeholder="Título" />
+      <input type="text" id="autor" placeholder="Autor" />
+      <input type="number" id="ano" placeholder="Ano" />
+      <select id="status">
+        <option value="">Selecione o status</option>
+        <option value="Lido">Lido</option>
+        <option value="Não Lido">Não Lido</option>
+      </select>
+      <button type="button" id="btnCadastrar">Cadastrar</button>
+    </form>
+
+    <!-- Filtro por status -->
+    <select id="filtroStatus">
+      <option value="">Filtrar por status</option>
+      <option value="Lido">Lido</option>
+      <option value="Não Lido">Não Lido</option>
+    </select>
+
+    <!-- Mensagem de erro -->
+    <p id="msgErro"></p>
+
+    <!-- Tabela -->
+    <table>
+      <thead>
+        <tr>
+          <th>Título</th>
+          <th>Autor</th>
+          <th>Ano</th>
+          <th>Status</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody id="listaLivros"></tbody>
+    </table>
+
+    <div>
+      <a href="menu.html"><button>Voltar Menu</button></a>
+    </div>
+    <script src="js/pagina5.js"></script>
+  </body>
+</html>
